@@ -7,6 +7,8 @@
 
 import Foundation
 import SwiftData
+import SwiftUI
+
 
 @Model
 final class Item {
@@ -14,5 +16,30 @@ final class Item {
     
     init(timestamp: Date) {
         self.timestamp = timestamp
+    }
+}
+
+// 1. Data Models for Orders
+struct Order: Identifiable {
+    let id: String
+    let name: String
+    let date: String
+    let amount: Double
+    let status: OrderStatus
+}
+
+enum OrderStatus: String {
+    case processing = "Processing"
+    case shipped = "Shipped"
+    case delivered = "Delivered"
+    case pending = "Pending" // For Manufacturer
+    
+    var color: Color {
+        switch self {
+        case .processing: return .orange
+        case .shipped: return .blue
+        case .delivered: return .green
+        case .pending: return .purple
+        }
     }
 }
