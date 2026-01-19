@@ -53,3 +53,21 @@ struct Product: Identifiable {
     let category: String
     let imageName: String // Using System Names for this demo
 }
+
+// MARK: - Models
+struct Message: Identifiable {
+    let id = UUID()
+    let text: String
+    let isFromCustomer: Bool
+    let timestamp: Date
+}
+
+struct ChatThread: Identifiable {
+    let id = UUID()
+    let customerName: String
+    let lastMessage: String
+    let productName: String    // The dynamic product name
+    let productImage: String   // The dynamic product icon
+    let unreadCount: Int
+    var messages: [Message]
+}
