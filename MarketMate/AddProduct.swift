@@ -19,7 +19,7 @@ struct AddProduct: View {
     @State private var selectedCategory = "Beverage"
     @State private var selectedIcon = "cup.and.saucer.fill"
     
-    let categories = ["Beverage", "Bakery", "Dairy", "Pantry", "Artisanal"]
+    let categories = ["Beverage", "Bakery", "Dairy", "Pantry", "Artisanal", "Grocery", "Electronics"]
     let icons = ["cup.and.saucer.fill", "bagel.fill", "fuelpump.fill", "drop.fill", "leaf.fill", "takeoutbag.appleline"]
 
     var body: some View {
