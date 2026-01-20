@@ -16,6 +16,10 @@ struct SalesData: Identifiable {
 
 struct DashBoard: View {
     @AppStorage("isDarkMode") private var isDarkMode = false
+    @State private var showAddProductSheet = false
+    @State private var showScanner = false
+    @State private var showFlashSaleAlert = false
+
     
     let weeklySales = [
         SalesData(day: "Mon", revenue: 2100),
@@ -49,11 +53,38 @@ struct DashBoard: View {
                         .cornerRadius(20)
                         .shadow(color: .green.opacity(0.3), radius: 10, x: 0, y: 10)
 
-                        Text("Quick Actions").font(.headline)
+                        Text("Quick Actions")
+                            .font(.headline)
+
                         HStack(spacing: 15) {
-                            QuickActionBtn(title: "Add Product", icon: "plus.circle.fill", color: .blue)
-                            QuickActionBtn(title: "Scan QR", icon: "qrcode.viewfinder", color: .purple)
-                            QuickActionBtn(title: "Flash Sale", icon: "bolt.fill", color: .orange)
+                            Button {
+                                showAddProductSheet = true
+                            } label: {
+                                QuickActionBtn(title: "Add Product", icon: "plus.circle.fill", color: .blue)
+                            }
+
+                            Button {
+                                showScanner = true
+                            } label: {
+                                QuickActionBtn(title: "Scan QR", icon: "qrcode.viewfinder", color: .purple)
+                            }
+
+                            Button {
+                                showFlashSaleAlert = true
+                            } label: {
+                                QuickActionBtn(title: "Flash Sale", icon: "bolt.fill", color: .orange)
+                            }
+                        }
+                        .sheet(isPresented: $showAddProductSheet) {
+                            AddProductView()
+                        }
+                        .alert("Start Flash Sale?", isPresented: $showFlashSaleAlert) {
+                            Button("Cancel", role: .cancel) { }
+                            Button("Activate") {
+                                
+                            }
+                        } message: {
+                            Text("This will notify all followers of a 20% discount for the next 2 hours.")
                         }
 
                         Text("Weekly Revenue").font(.headline)
@@ -90,14 +121,25 @@ struct DashBoard: View {
     }
 }
 
-
 struct QuickActionBtn: View {
-    var title: String; var icon: String; var color: Color
+    var title: String
+    var icon: String
+    var color: Color
+    
     var body: some View {
         VStack {
-            Image(systemName: icon).font(.title).foregroundColor(color).padding().background(color.opacity(0.1)).clipShape(RoundedRectangle(cornerRadius: 15))
-            Text(title).font(.caption.bold())
-        }.frame(maxWidth: .infinity)
+            Image(systemName: icon)
+                .font(.title)
+                .foregroundColor(color)
+                .padding()
+                .background(color.opacity(0.1))
+                .clipShape(RoundedRectangle(cornerRadius: 15))
+            
+            Text(title)
+                .font(.caption.bold())
+                .foregroundColor(.primary) // Ensures text stays black/white
+        }
+        .frame(maxWidth: .infinity)
     }
 }
 
