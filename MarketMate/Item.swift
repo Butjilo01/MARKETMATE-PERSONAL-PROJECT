@@ -87,3 +87,13 @@ struct SalesData: Identifiable {
     let day: String
     let revenue: Double
 }
+
+// 1. Model for Suppliers
+struct Supplier: Identifiable {
+    let id = UUID()
+    let name: String
+    let category: String
+    let rating: Double
+    let deliveryTime: String
+    let icon: String
+}
