@@ -71,3 +71,19 @@ struct ChatThread: Identifiable {
     let unreadCount: Int
     var messages: [Message]
 }
+
+// 1. Data Model for Profit Analytics
+struct ProfitMetric: Identifiable {
+    let id = UUID()
+    let month: String
+    let revenue: Double
+    let profit: Double
+}
+
+
+// MARK: - Data Model
+struct SalesData: Identifiable {
+    let id = UUID()
+    let day: String
+    let revenue: Double
+}
