@@ -28,20 +28,20 @@ struct Order: Identifiable {
     let status: OrderStatus
 }
 
-enum OrderStatus: String {
-    case processing = "Processing"
-    case shipped = "Shipped"
-    case delivered = "Delivered"
-    case pending = "Pending" // For Manufacturer
-    
-    var color: Color {
-        switch self {
-        case .processing: return .orange
-        case .shipped: return .blue
-        case .delivered: return .green
-        case .pending: return .purple
-        }
+enum OrderStatus: String, CaseIterable { // <-- add CaseIterable
+case processing = "Processing"
+case shipped = "Shipped"
+case delivered = "Delivered"
+case pending = "Pending"
+
+var color: Color {
+    switch self {
+    case .processing: return .orange
+    case .shipped: return .blue
+    case .delivered: return .green
+    case .pending: return .gray
     }
+}
 }
 
 // 1. Data Model for Products
@@ -70,4 +70,30 @@ struct ChatThread: Identifiable {
     let productImage: String   // The dynamic product icon
     let unreadCount: Int
     var messages: [Message]
+}
+
+// 1. Data Model for Profit Analytics
+struct ProfitMetric: Identifiable {
+    let id = UUID()
+    let month: String
+    let revenue: Double
+    let profit: Double
+}
+
+
+// MARK: - Data Model
+struct SalesData: Identifiable {
+    let id = UUID()
+    let day: String
+    let revenue: Double
+}
+
+// 1. Model for Suppliers
+struct Supplier: Identifiable {
+    let id = UUID()
+    let name: String
+    let category: String
+    let rating: Double
+    let deliveryTime: String
+    let icon: String
 }

@@ -28,7 +28,7 @@ struct SettingsView: View {
                             // Profile Image Placeholder
                             Image(systemName: "person.crop.circle.fill.badge.checkmark")
                                 .resizable()
-                                .frame(width:50, height: 50)
+                                .frame(width:40, height: 40)
                                 .foregroundColor(.green)
                             
                             VStack(alignment: .leading, spacing: 4) {

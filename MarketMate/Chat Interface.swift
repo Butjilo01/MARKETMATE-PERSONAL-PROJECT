@@ -84,14 +84,16 @@ struct DirectMessageView: View {
     let thread: ChatThread
     @State private var newMessage = ""
     @State private var chatMessages: [Message] = []
-    
+
     var body: some View {
         VStack(spacing: 0) {
-            
+
+            // --- Product Info Header ---
             HStack {
                 Image(systemName: thread.productImage)
                     .foregroundColor(.green)
                     .font(.headline)
+                
                 Text("Inquiry about: ") + Text(thread.productName).bold()
                 
                 Spacer()
@@ -105,27 +107,40 @@ struct DirectMessageView: View {
             }
             .padding()
             .background(Color.green.opacity(0.1))
-            
-            ScrollView {
-                VStack(spacing: 12) {
-                    ForEach(chatMessages) { msg in
-                        ChatBubbleView(message: msg)
+
+            // --- Chat Messages ScrollView ---
+            ScrollViewReader { scrollView in
+                ScrollView {
+                    VStack(spacing: 12) {
+                        ForEach(chatMessages) { msg in
+                            ChatBubbleView(message: msg)
+                                .id(msg.id)
+                        }
+                    }
+                    .padding()
+                }
+                .onChange(of: chatMessages.count) { _ in
+                    // Scroll to the latest message
+                    if let lastID = chatMessages.last?.id {
+                        withAnimation {
+                            scrollView.scrollTo(lastID, anchor: .bottom)
+                        }
                     }
                 }
-                .padding()
             }
-            
-            
+
+            // --- Message Input ---
             HStack(spacing: 12) {
                 Button(action: {}) {
-                    Image(systemName: "plus").foregroundColor(.green)
+                    Image(systemName: "plus")
+                        .foregroundColor(.green)
                 }
-                
+
                 TextField("Message...", text: $newMessage)
                     .padding(10)
                     .background(Color(.systemGray6))
                     .cornerRadius(20)
-                
+
                 Button(action: sendMessage) {
                     Image(systemName: "paperplane.fill")
                         .foregroundColor(newMessage.isEmpty ? .gray : .green)
@@ -137,13 +152,19 @@ struct DirectMessageView: View {
         }
         .navigationTitle(thread.customerName)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar(.hidden, for: .tabBar) // ✅ Hide tab bar on this screen
         .onAppear {
             self.chatMessages = thread.messages
         }
     }
-    
-    func sendMessage() {
-        let msg = Message(text: newMessage, isFromCustomer: false, timestamp: Date())
+
+    // MARK: - Send Message
+    private func sendMessage() {
+        let msg = Message(
+            text: newMessage,
+            isFromCustomer: false,
+            timestamp: Date()
+        )
         chatMessages.append(msg)
         newMessage = ""
     }
@@ -152,18 +173,18 @@ struct DirectMessageView: View {
 // MARK: - Chat Bubble Component
 struct ChatBubbleView: View {
     let message: Message
-    
+
     var body: some View {
         HStack {
             if !message.isFromCustomer { Spacer() }
-            
+
             Text(message.text)
                 .padding(12)
                 .background(message.isFromCustomer ? Color(.systemGray5) : Color.green)
                 .foregroundColor(message.isFromCustomer ? .primary : .white)
                 .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .frame(maxWidth: 280, alignment: message.isFromCustomer ? .leading : .trailing)
-            
+
             if message.isFromCustomer { Spacer() }
         }
     }
@@ -171,5 +192,14 @@ struct ChatBubbleView: View {
 
 // MARK: - Preview
 #Preview {
-    ChatView()
+    DirectMessageView(thread: ChatThread(
+        customerName: "Alice Smith",
+        lastMessage: "Is the Organic Coffee still available?",
+        productName: "Organic Coffee",
+        productImage: "cup.and.saucer.fill",
+        unreadCount: 2,
+        messages: [
+            Message(text: "Hi! Is the Organic Coffee still available for delivery today?", isFromCustomer: true, timestamp: Date())
+        ]
+    ))
 }

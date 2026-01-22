@@ -6,11 +6,10 @@
 //
 
 import SwiftUI
-
-
 struct OrdersView: View {
     @AppStorage("isDarkMode") private var isDarkMode = false
-    @State private var selectedTab = 0 
+    @State private var selectedTab = 0
+    
     let customerOrders = [
         Order(id: "#MM-1024", name: "Sarah Jenkins", date: "Today, 10:45 AM", amount: 125.50, status: .processing),
         Order(id: "#MM-1023", name: "Michael Chen", date: "Today, 08:30 AM", amount: 45.00, status: .delivered),
