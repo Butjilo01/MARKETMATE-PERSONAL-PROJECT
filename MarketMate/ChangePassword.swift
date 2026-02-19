@@ -97,11 +97,6 @@ struct ChangePasswordView: View {
             }
 //            .navigationTitle("Change Password")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button("Cancel") { dismiss() }
-                }
-            }
             .alert("Success", isPresented: $showAlert) {
                 Button("OK") { dismiss() }
             } message: {
