@@ -7,11 +7,14 @@
 import SwiftUI
 
 struct OnboardingSetupView: View {
+    
     @AppStorage("hasSetupShop") var hasSetupShop: Bool = false
     @State private var shopName = ""
 
     var body: some View {
+        
         VStack(spacing: 30) {
+            
             Text("Set Up Your Shop")
                 .font(.largeTitle.bold())
             
@@ -22,13 +25,15 @@ struct OnboardingSetupView: View {
 
             TextField("Shop Name (e.g. Victoria Falls Artisans)", text: $shopName)
                 .padding()
-                .background(Color(.secondarySystemBackground))
+                .background(Color.gray.opacity(0.1)) // macOS safe background
                 .cornerRadius(12)
                 .padding(.horizontal)
 
             Button(action: {
                 if !shopName.isEmpty {
-                    withAnimation { hasSetupShop = true }
+                    withAnimation {
+                        hasSetupShop = true
+                    }
                 }
             }) {
                 Text("Start Managing My Business")
@@ -41,12 +46,13 @@ struct OnboardingSetupView: View {
             }
             .disabled(shopName.isEmpty)
             .padding(.horizontal)
-            
+
             Spacer()
         }
         .padding(.top, 60)
     }
 }
+
 #Preview {
     OnboardingSetupView()
 }

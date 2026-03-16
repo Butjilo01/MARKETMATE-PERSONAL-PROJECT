@@ -15,7 +15,6 @@ struct DashBoard: View {
     @State private var showFlashSaleAlert = false
     @State private var showNotifications = false
     @State private var showProfile = false
-    
 
     // Sample 2026 Revenue Data
     let weeklySales = [
@@ -32,8 +31,7 @@ struct DashBoard: View {
         NavigationStack {
             ZStack {
                 // Background Layer
-                Rectangle()
-                    .fill(.background.secondary)
+                Color.gray.opacity(0.05) // ✅ Universal
                     .ignoresSafeArea()
                 
                 ScrollView {
@@ -109,19 +107,19 @@ struct DashBoard: View {
                 }
             }
             .navigationTitle("MarketMate")
-            // --- TOOLBAR CONFIGURATION ---
+            
+            // --- TOOLBAR CONFIGURATION (macOS-safe) ---
             .toolbar {
-                // 👤 PROFILE ICON (LEFT SIDE)
-                ToolbarItem(placement: .topBarLeading) {
+                // 👤 PROFILE ICON (LEFT)
+                ToolbarItem {
                     NavigationLink(destination: ProfileDetailView()) {
                         Image(systemName: "person.crop.circle.fill")
                             .font(.title2)
                     }
                 }
 
-                // 🔔 + 🌙 RIGHT SIDE ACTIONS
-                ToolbarItemGroup(placement: .topBarTrailing) {
-
+                // 🔔 + 🌙 RIGHT ACTIONS
+                ToolbarItemGroup {
                     // Notification Bell
                     Button {
                         showNotifications = true
@@ -142,16 +140,14 @@ struct DashBoard: View {
 
             // --- SHEET & ALERT LOGIC ---
             .sheet(isPresented: $showNotifications) {
-                NotificationView() // Ensure this view exists in your project
+                NotificationView()
             }
             .sheet(isPresented: $showAddProductSheet) {
-                AddProductView() // Ensure this view exists in your project
+                AddProductView()
             }
             .alert("Start Flash Sale?", isPresented: $showFlashSaleAlert) {
                 Button("Cancel", role: .cancel) { }
-                Button("Activate", role: .none) {
-                    // Logic to apply 2026 discounts
-                }
+                Button("Activate", role: .none) { }
             } message: {
                 Text("This will notify all followers of a 20% discount for the next 2 hours.")
             }
@@ -161,7 +157,6 @@ struct DashBoard: View {
 }
 
 // MARK: - Subviews
-
 struct QuickActionBtn: View {
     var title: String
     var icon: String
@@ -203,18 +198,17 @@ struct AlertRow: View {
             
             Spacer()
             
-            Button("Reorder") {
-                // Navigate to Manufacturer View
-            }
-            .buttonStyle(.borderedProminent)
-            .tint(color)
-            .controlSize(.small)
+            Button("Reorder") {}
+                .buttonStyle(.borderedProminent)
+                .tint(color)
+                .controlSize(.small)
         }
         .padding()
-        .background(.background.tertiary)
+        .background(Color.gray.opacity(0.1)) // ✅ Universal background
         .cornerRadius(16)
     }
 }
+
 
 // MARK: - Preview
 #Preview {

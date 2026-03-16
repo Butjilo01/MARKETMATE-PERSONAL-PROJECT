@@ -5,12 +5,10 @@
 //  Created by admin on 19/1/2026.
 //
 import SwiftUI
-
-
-// MARK: - Inbox View
+// MARK: - Chat View
 struct ChatView: View {
     @AppStorage("isDarkMode") private var isDarkMode = false
-    @State private var threads = [
+    @State private var threads: [ChatThread] = [
         ChatThread(
             customerName: "Alice Smith",
             lastMessage: "Is the Organic Coffee still available?",
@@ -39,7 +37,7 @@ struct ChatView: View {
                 NavigationLink(destination: DirectMessageView(thread: thread)) {
                     HStack(spacing: 15) {
                         ZStack {
-                            Circle().fill(.green.opacity(0.2))
+                            Circle().fill(Color.green.opacity(0.2))
                             Text(String(thread.customerName.first ?? "U"))
                                 .bold()
                                 .foregroundColor(.green)
@@ -57,7 +55,6 @@ struct ChatView: View {
                                         .frame(width: 10, height: 10)
                                 }
                             }
-                            
                             Text(thread.lastMessage)
                                 .font(.subheadline)
                                 .foregroundColor(.secondary)
@@ -66,7 +63,7 @@ struct ChatView: View {
                         Image(systemName: thread.productImage)
                             .font(.caption)
                             .padding(8)
-                            .background(Color(.systemGray6))
+                            .background(Color.gray.opacity(0.1)) // ✅ Universal color
                             .clipShape(RoundedRectangle(cornerRadius: 8))
                     }
                     .padding(.vertical, 4)
@@ -79,7 +76,7 @@ struct ChatView: View {
     }
 }
 
-// MARK: - Dynamic Direct Message View
+// MARK: - Direct Message View
 struct DirectMessageView: View {
     let thread: ChatThread
     @State private var newMessage = ""
@@ -120,7 +117,6 @@ struct DirectMessageView: View {
                     .padding()
                 }
                 .onChange(of: chatMessages.count) { _ in
-                    // Scroll to the latest message
                     if let lastID = chatMessages.last?.id {
                         withAnimation {
                             scrollView.scrollTo(lastID, anchor: .bottom)
@@ -138,7 +134,7 @@ struct DirectMessageView: View {
 
                 TextField("Message...", text: $newMessage)
                     .padding(10)
-                    .background(Color(.systemGray6))
+                    .background(Color.gray.opacity(0.1)) // ✅ Universal
                     .cornerRadius(20)
 
                 Button(action: sendMessage) {
@@ -148,29 +144,21 @@ struct DirectMessageView: View {
                 .disabled(newMessage.isEmpty)
             }
             .padding()
-            .background(.ultraThinMaterial)
         }
         .navigationTitle(thread.customerName)
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar(.hidden, for: .tabBar) // ✅ Hide tab bar on this screen
         .onAppear {
             self.chatMessages = thread.messages
         }
     }
 
-    // MARK: - Send Message
     private func sendMessage() {
-        let msg = Message(
-            text: newMessage,
-            isFromCustomer: false,
-            timestamp: Date()
-        )
+        let msg = Message(text: newMessage, isFromCustomer: false, timestamp: Date())
         chatMessages.append(msg)
         newMessage = ""
     }
 }
 
-// MARK: - Chat Bubble Component
+// MARK: - Chat Bubble
 struct ChatBubbleView: View {
     let message: Message
 
@@ -180,7 +168,7 @@ struct ChatBubbleView: View {
 
             Text(message.text)
                 .padding(12)
-                .background(message.isFromCustomer ? Color(.systemGray5) : Color.green)
+                .background(message.isFromCustomer ? Color.gray.opacity(0.2) : Color.green)
                 .foregroundColor(message.isFromCustomer ? .primary : .white)
                 .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .frame(maxWidth: 280, alignment: message.isFromCustomer ? .leading : .trailing)
@@ -192,14 +180,5 @@ struct ChatBubbleView: View {
 
 // MARK: - Preview
 #Preview {
-    DirectMessageView(thread: ChatThread(
-        customerName: "Alice Smith",
-        lastMessage: "Is the Organic Coffee still available?",
-        productName: "Organic Coffee",
-        productImage: "cup.and.saucer.fill",
-        unreadCount: 2,
-        messages: [
-            Message(text: "Hi! Is the Organic Coffee still available for delivery today?", isFromCustomer: true, timestamp: Date())
-        ]
-    ))
+    ChatView()
 }

@@ -4,9 +4,10 @@
 //
 //  Created by admin on 19/1/2026.
 //
-
 import SwiftUI
+
 struct OrdersView: View {
+    
     @AppStorage("isDarkMode") private var isDarkMode = false
     @State private var selectedTab = 0
     
@@ -22,9 +23,11 @@ struct OrdersView: View {
     ]
 
     var body: some View {
+        
         NavigationStack {
+            
             VStack {
-                // --- CUSTOM SEGMENTED PICKER ---
+                
                 Picker("Order Type", selection: $selectedTab) {
                     Text("Customer").tag(0)
                     Text("Manufacturer").tag(1)
@@ -33,21 +36,25 @@ struct OrdersView: View {
                 .padding()
 
                 List {
+                    
                     if selectedTab == 0 {
-                        // CUSTOMER SECTION
+                        
                         ForEach(customerOrders) { order in
                             OrderRow(order: order, isCustomer: true)
                         }
+                        
                     } else {
-                        // MANUFACTURER SECTION
-                        Section(header: Text("Incoming Restock")) {
+                        
+                        Section("Incoming Restock") {
                             ForEach(manufacturerOrders) { order in
                                 OrderRow(order: order, isCustomer: false)
                             }
                         }
                         
                         Section {
-                            Button(action: { /* Navigate to Catalog */ }) {
+                            Button {
+                                
+                            } label: {
                                 Label("Place New Restock Order", systemImage: "plus.cart.fill")
                                     .fontWeight(.semibold)
                             }
@@ -55,12 +62,15 @@ struct OrdersView: View {
                         }
                     }
                 }
-                .listStyle(.insetGrouped)
+                .listStyle(.automatic)
             }
             .navigationTitle("Orders")
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button(action: { /* Filter Logic */ }) {
+                
+                ToolbarItem(placement: .automatic) {
+                    Button {
+                        
+                    } label: {
                         Image(systemName: "line.3.horizontal.decrease.circle")
                     }
                 }
@@ -70,14 +80,17 @@ struct OrdersView: View {
     }
 }
 
-// 2. Subview: Individual Order Row
 struct OrderRow: View {
+    
     let order: Order
     let isCustomer: Bool
     
     var body: some View {
+        
         VStack(alignment: .leading, spacing: 10) {
+            
             HStack {
+                
                 Text(order.id)
                     .font(.caption.monospaced())
                     .fontWeight(.bold)
@@ -97,9 +110,12 @@ struct OrderRow: View {
             }
             
             HStack(alignment: .bottom) {
+                
                 VStack(alignment: .leading, spacing: 4) {
+                    
                     Text(order.name)
                         .font(.headline)
+                    
                     Text(order.date)
                         .font(.caption)
                         .foregroundColor(.secondary)
@@ -119,4 +135,3 @@ struct OrderRow: View {
 #Preview {
     OrdersView()
 }
-

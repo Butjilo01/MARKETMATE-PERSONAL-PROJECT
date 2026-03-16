@@ -4,14 +4,14 @@
 //
 //  Created by admin on 21/1/2026.
 //
-
 import SwiftUI
 
+// MARK: - Manufacturer Catalog View
 struct ManufacturerCatalogView: View {
     @AppStorage("isDarkMode") private var isDarkMode = false
     @State private var searchText = ""
     
-    // Sample 2026 Supplier Data
+    // Sample Supplier Data
     let suppliers = [
         Supplier(name: "Global Coffee Imports", category: "Beverages", rating: 4.9, deliveryTime: "1-2 Days", icon: "cup.and.saucer.fill"),
         Supplier(name: "Artisan Flour Mills", category: "Bakery", rating: 4.7, deliveryTime: "3-5 Days", icon: "leaf.fill"),
@@ -21,12 +21,12 @@ struct ManufacturerCatalogView: View {
     var body: some View {
         NavigationStack {
             List {
-                // --- PROMOTED SUPPLIER ---
+                // Featured Partner
                 Section("Featured Partner") {
                     VStack(alignment: .leading, spacing: 12) {
                         HStack {
                             Image(systemName: "star.bubble.fill")
-                                .foregroundStyle(.orange)
+                                .foregroundColor(.orange)
                             Text("Top Rated Supplier 2026")
                                 .font(.caption.bold())
                                 .foregroundColor(.orange)
@@ -48,7 +48,7 @@ struct ManufacturerCatalogView: View {
                     .padding(.vertical, 8)
                 }
 
-                // --- ALL SUPPLIERS ---
+                // All Suppliers
                 Section("All Manufacturers") {
                     ForEach(suppliers) { supplier in
                         NavigationLink(destination: SupplierDetailView(supplier: supplier)) {
@@ -64,7 +64,7 @@ struct ManufacturerCatalogView: View {
                                     Text(supplier.name).font(.headline)
                                     HStack {
                                         Label("\(supplier.rating, specifier: "%.1f")", systemImage: "star.fill")
-                                            .foregroundStyle(.orange)
+                                            .foregroundColor(.orange)
                                         Text("• \(supplier.deliveryTime)")
                                     }
                                     .font(.caption)
@@ -75,14 +75,14 @@ struct ManufacturerCatalogView: View {
                     }
                 }
             }
-            .navigationTitle("Suppliers")
+            .navigationTitle("Suppliers") // ✅ macOS-safe
             .searchable(text: $searchText, prompt: "Search manufacturers...")
         }
         .preferredColorScheme(isDarkMode ? .dark : .light)
     }
 }
 
-// 2. Subview: Supplier Detail & Bulk Order
+// MARK: - Supplier Detail
 struct SupplierDetailView: View {
     let supplier: Supplier
     
@@ -94,11 +94,11 @@ struct SupplierDetailView: View {
                 WholesaleItemRow(name: "Filter Paper (500 units)", price: 45.00)
             }
         }
-        .navigationTitle(supplier.name)
-        .navigationBarTitleDisplayMode(.inline)
+        .navigationTitle(supplier.name) // ✅ just use navigationTitle on macOS
     }
 }
 
+// MARK: - Wholesale Item Row
 struct WholesaleItemRow: View {
     let name: String
     let price: Double
@@ -127,6 +127,17 @@ struct WholesaleItemRow: View {
     }
 }
 
+// MARK: - Supplier Model
+struct Supplier: Identifiable {
+    let id = UUID()
+    var name: String
+    var category: String
+    var rating: Double
+    var deliveryTime: String
+    var icon: String
+}
+
+// MARK: - Preview
 #Preview {
     ManufacturerCatalogView()
 }

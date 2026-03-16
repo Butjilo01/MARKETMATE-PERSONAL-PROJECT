@@ -4,9 +4,9 @@
 //
 //  Created by admin on 19/1/2026.
 //
-
 import SwiftUI
 
+// MARK: - Inventory View
 struct InventoryView: View {
     @AppStorage("isDarkMode") private var isDarkMode = false
     @State private var searchText = ""
@@ -15,7 +15,7 @@ struct InventoryView: View {
     
     let categories = ["All", "Beverage", "Bakery", "Dairy", "Pantry"]
     
-    // Sample Data (Ensure 'Product' is in your Models file or Target Membership)
+    // Sample Data
     @State private var products = [
         Product(name: "Organic Coffee", price: 15.00, stock: 5, category: "Beverage", imageName: "cup.and.saucer.fill"),
         Product(name: "Artisan Bread", price: 4.50, stock: 25, category: "Bakery", imageName: "bagel.fill"),
@@ -33,11 +33,10 @@ struct InventoryView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                // 1. Horizontal Category Filter
+                // Category Filter
                 categoryPicker
                 
                 ScrollView {
-                    // 2. Responsive Product Grid
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 160), spacing: 16)], spacing: 16) {
                         ForEach(filteredProducts) { product in
                             InventoryCard(product: product)
@@ -47,14 +46,13 @@ struct InventoryView: View {
                 }
             }
             .navigationTitle("Inventory")
-            .background(Color(.systemGroupedBackground)) // Modern 2026 Background
-            .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always))
+            .background(Color.gray.opacity(0.05)) // ✅ macOS-safe background
+            .searchable(text: $searchText)
             .toolbar {
                 Button { showAddProduct.toggle() } label: {
                     Image(systemName: "plus.circle.fill")
                         .font(.title2)
-                        .symbolRenderingMode(.hierarchical)
-                        .foregroundStyle(.green)
+                        .foregroundColor(.green)
                 }
             }
             .sheet(isPresented: $showAddProduct) {
@@ -73,7 +71,7 @@ struct InventoryView: View {
                             .font(.subheadline.bold())
                             .padding(.horizontal, 16)
                             .padding(.vertical, 8)
-                            .background(selectedCategory == cat ? Color.green : Color(.secondarySystemFill))
+                            .background(selectedCategory == cat ? Color.green : Color.gray.opacity(0.2))
                             .foregroundColor(selectedCategory == cat ? .white : .primary)
                             .clipShape(Capsule())
                     }
@@ -84,25 +82,22 @@ struct InventoryView: View {
     }
 }
 
-// MARK: - Subviews
-
+// MARK: - Inventory Card
 struct InventoryCard: View {
-    let product: Product // Linked to your 'Models' file
+    let product: Product
     
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            // Visual Header
             ZStack {
                 RoundedRectangle(cornerRadius: 12)
-                    .fill(.green.opacity(0.1))
+                    .fill(Color.green.opacity(0.1))
                 
                 Image(systemName: product.imageName)
                     .font(.system(size: 32))
-                    .foregroundStyle(.green)
+                    .foregroundColor(.green)
             }
             .frame(height: 100)
             
-            // Text Info
             VStack(alignment: .leading, spacing: 4) {
                 Text(product.name)
                     .font(.headline)
@@ -110,9 +105,8 @@ struct InventoryCard: View {
                 
                 Text("$\(product.price, specifier: "%.2f")")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                 
-                // Status Indicator
                 HStack(spacing: 6) {
                     Circle()
                         .fill(product.stock < 10 ? .red : .green)
@@ -120,29 +114,22 @@ struct InventoryCard: View {
                     
                     Text("\(product.stock) units")
                         .font(.caption2.bold())
-                        .foregroundStyle(product.stock < 10 ? .red : .secondary)
+                        .foregroundColor(product.stock < 10 ? .red : .secondary)
                 }
                 .padding(.top, 4)
             }
         }
         .padding(12)
-        .background(Color(.secondarySystemGroupedBackground))
+        .background(Color.gray.opacity(0.1)) // ✅ macOS-safe
         .clipShape(RoundedRectangle(cornerRadius: 16))
         .shadow(color: .black.opacity(0.03), radius: 8, x: 0, y: 4)
     }
 }
 
-// MARK: - Preview
-#Preview {
-    InventoryView()
-}
-
-import SwiftUI
-
+// MARK: - Add Product View
 struct AddProductView: View {
     @Environment(\.dismiss) var dismiss
     
-    // Form State
     @State private var name = ""
     @State private var price = ""
     @State private var stock = ""
@@ -159,11 +146,9 @@ struct AddProductView: View {
                     HStack {
                         Text("$")
                         TextField("Price", text: $price)
-                            .keyboardType(.decimalPad)
                     }
                     
                     TextField("Current Stock", text: $stock)
-                        .keyboardType(.numberPad)
                 }
                 
                 Section(header: Text("Categorization")) {
@@ -184,12 +169,10 @@ struct AddProductView: View {
                     .buttonStyle(.borderedProminent)
                     .disabled(name.isEmpty || price.isEmpty || stock.isEmpty)
                 }
-                .listRowBackground(Color.clear)
             }
             .navigationTitle("New Product")
-            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
+                ToolbarItem {
                     Button("Cancel") { dismiss() }
                 }
             }
@@ -197,8 +180,12 @@ struct AddProductView: View {
     }
     
     func saveProduct() {
-        // Logic to append to your main array goes here
         print("Saving \(name)...")
         dismiss()
     }
+}
+
+// MARK: - Preview
+#Preview {
+    InventoryView()
 }

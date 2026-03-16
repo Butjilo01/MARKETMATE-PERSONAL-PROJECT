@@ -4,10 +4,10 @@
 //
 //  Created by admin on 21/1/2026.
 //
-
 import SwiftUI
+
 struct AuthView: View {
-    @State private var isSignUpMode = true // New users see Sign Up first
+    @State private var isSignUpMode = true
     @State private var email = ""
     @State private var password = ""
     @AppStorage("isLoggedIn") var isLoggedIn: Bool = false
@@ -15,6 +15,7 @@ struct AuthView: View {
     var body: some View {
         NavigationStack {
             VStack(spacing: 25) {
+                // Logo & Titles
                 VStack(spacing: 10) {
                     Image(systemName: "leaf.fill")
                         .font(.system(size: 60))
@@ -28,20 +29,21 @@ struct AuthView: View {
                 }
                 .padding(.top, 50)
 
+                // Input Fields
                 VStack(spacing: 15) {
                     TextField("Email Address", text: $email)
                         .padding()
-                        .background(Color(.secondarySystemBackground))
+                        .background(Color.gray.opacity(0.1)) // macOS-safe
                         .cornerRadius(12)
-                        .textInputAutocapitalization(.never)
                     
                     SecureField("Password", text: $password)
                         .padding()
-                        .background(Color(.secondarySystemBackground))
+                        .background(Color.gray.opacity(0.1)) // macOS-safe
                         .cornerRadius(12)
                 }
                 .padding(.horizontal)
 
+                // Sign In / Sign Up Button
                 Button(action: {
                     withAnimation { isLoggedIn = true }
                 }) {
@@ -55,6 +57,7 @@ struct AuthView: View {
                 }
                 .padding(.horizontal)
 
+                // Toggle Mode Button
                 Button(action: { isSignUpMode.toggle() }) {
                     Text(isSignUpMode ? "Already have an account? Sign In" : "New vendor? Create an Account")
                         .font(.footnote.bold())
@@ -63,9 +66,11 @@ struct AuthView: View {
                 
                 Spacer()
             }
+            .frame(minWidth: 400, minHeight: 500) // macOS window size
         }
     }
 }
+
 #Preview {
     AuthView()
 }

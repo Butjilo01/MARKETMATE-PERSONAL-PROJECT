@@ -3,7 +3,6 @@
 //  MarketMate
 //
 //  Created by admin on 19/1/2026.
-//
 import SwiftUI
 
 struct ChangePasswordView: View {
@@ -47,29 +46,27 @@ struct ChangePasswordView: View {
                 VStack(spacing: 15) {
                     SecureField("Current Password", text: $currentPassword)
                         .padding()
-                        .background(Color(.secondarySystemBackground))
+                        .background(Color.gray.opacity(0.1))
                         .cornerRadius(12)
                     
-                    VStack(alignment: .leading, spacing: 10) {
-                        SecureField("New Password", text: $newPassword)
-                            .padding()
-                            .background(Color(.secondarySystemBackground))
-                            .cornerRadius(12)
-                        
-                        HStack {
-                            ProgressView(value: passwordStrength)
-                                .tint(strengthColor)
-                                .frame(height: 6)
-                            Text(strengthLabel)
-                                .font(.caption2.bold())
-                                .foregroundColor(strengthColor)
-                        }
-                        .padding(.horizontal, 5)
+                    SecureField("New Password", text: $newPassword)
+                        .padding()
+                        .background(Color.gray.opacity(0.1))
+                        .cornerRadius(12)
+                    
+                    HStack {
+                        ProgressView(value: passwordStrength)
+                            .tint(strengthColor)
+                            .frame(height: 6)
+                        Text(strengthLabel)
+                            .font(.caption2.bold())
+                            .foregroundColor(strengthColor)
                     }
+                    .padding(.horizontal, 5)
                     
                     SecureField("Confirm New Password", text: $confirmPassword)
                         .padding()
-                        .background(Color(.secondarySystemBackground))
+                        .background(Color.gray.opacity(0.1))
                         .cornerRadius(12)
                 }
                 .padding(.horizontal)
@@ -95,17 +92,19 @@ struct ChangePasswordView: View {
 
                 Spacer()
             }
-//            .navigationTitle("Change Password")
-            .navigationBarTitleDisplayMode(.inline)
-            .alert("Success", isPresented: $showAlert) {
-                Button("OK") { dismiss() }
-            } message: {
-                Text("Your password has been successfully updated.")
+            .frame(minWidth: 400, minHeight: 500)
+            .alert(isPresented: $showAlert) {
+                Alert(
+                    title: Text("Success"),
+                    message: Text("Your password has been successfully updated."),
+                    dismissButton: .default(Text("OK")) { dismiss() }
+                )
             }
         }
         .preferredColorScheme(isDarkMode ? .dark : .light)
     }
     
+    // MARK: - Computed Properties
     private var isFormValid: Bool {
         !currentPassword.isEmpty &&
         newPassword.count >= 8 &&
@@ -124,9 +123,9 @@ struct ChangePasswordView: View {
         return "STRONG"
     }
 
+    // MARK: - Actions
     private func savePassword() {
         isSaving = true
-        // Simulate a network request
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
             isSaving = false
             showAlert = true
@@ -134,6 +133,7 @@ struct ChangePasswordView: View {
     }
 }
 
+// MARK: - Preview
 #Preview {
     ChangePasswordView()
 }
