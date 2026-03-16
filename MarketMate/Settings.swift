@@ -5,11 +5,13 @@
 //  Created by admin on 19/1/2026.
 //
 
+
 import SwiftUI
 
 struct SettingsView: View {
     @AppStorage("isDarkMode") private var isDarkMode = false
     
+   
     @State private var storeName: String = "MarketMate Central"
     @State private var lowStockThreshold: Double = 10
     @State private var enablePushNotifs: Bool = true
@@ -21,28 +23,7 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                // --- NEW SECTION: VENDOR PROFILE HEADER ---
-                Section {
-                    NavigationLink(destination: ProfileDetailView()) {
-                        HStack(spacing: 15) {
-                            // Profile Image Placeholder
-                            Image(systemName: "person.crop.circle.fill.badge.checkmark")
-                                .resizable()
-                                .frame(width:50, height: 50)
-                                .foregroundColor(.green)
-                            
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text("Butjilo Dube")
-                                    .font(.title3.bold())
-                                Text("Premium Vendor • Member since 2024")
-                                    .font(.caption)
-                                    .foregroundColor(.secondary)
-                            }
-                        }
-                        .padding(.vertical, 8)
-                    }
-                }
-
+             
                 Section(header: Text("Appearance")) {
                     HStack {
                         Image(systemName: isDarkMode ? "moon.stars.fill" : "sun.max.fill")
@@ -51,6 +32,7 @@ struct SettingsView: View {
                     }
                 }
                 
+                // --- SECTION: BUSINESS PROFILE ---
                 Section(header: Text("Business Profile")) {
                     HStack {
                         Text("Store Name")
@@ -67,6 +49,7 @@ struct SettingsView: View {
                     }
                 }
                 
+                // --- SECTION: INVENTORY & ALERTS ---
                 Section(header: Text("Inventory Settings"), footer: Text("MarketMate will alert you when stock falls below this percentage.")) {
                     VStack(alignment: .leading) {
                         HStack {
@@ -76,7 +59,7 @@ struct SettingsView: View {
                                 .foregroundColor(.green)
                                 .bold()
                         }
-                        Slider(value: $lowStockThreshold, in: 1...100, step: 1)
+                        Slider(value: $lowStockThreshold, in: 1...50, step: 1)
                             .tint(.green)
                     }
                     
@@ -84,8 +67,10 @@ struct SettingsView: View {
                         .tint(.green)
                 }
                 
+                // --- SECTION: NOTIFICATIONS ---
                 Section(header: Text("Notifications")) {
                     Toggle("Push Notifications", isOn: $enablePushNotifs)
+                    
                     if enablePushNotifs {
                         NavigationLink("Notification Sounds") {
                             Text("Sound Selection Page")
@@ -93,15 +78,19 @@ struct SettingsView: View {
                     }
                 }
                 
+     
                 Section(header: Text("Security")) {
-                    NavigationLink(destination: ChangePasswordView()) {
+                    NavigationLink {
+                        Text("Password Reset Flow")
+                    } label: {
                         Label("Change Password", systemImage: "lock.shield")
                     }
                     
                     Label("Setup Two-Factor (2FA)", systemImage: "checkmark.shield")
                         .foregroundColor(.blue)
                 }
-
+                
+              
                 Section {
                     Button(role: .destructive) {
                         // Log out logic
@@ -119,6 +108,9 @@ struct SettingsView: View {
         .preferredColorScheme(isDarkMode ? .dark : .light)
     }
 }
+
+// Preview Provider
 #Preview {
     SettingsView()
 }
+
