@@ -5,14 +5,12 @@
 //  Created by admin on 20/1/2026.
 //
 
-
 import SwiftUI
 
 struct AddProduct: View {
     @Environment(\.dismiss) var dismiss
     @AppStorage("isDarkMode") private var isDarkMode = false
     
-    // Form State
     @State private var productName = ""
     @State private var price: Double? = nil
     @State private var stockQuantity: Double = 10
@@ -21,7 +19,7 @@ struct AddProduct: View {
     
     let categories = ["Beverage", "Bakery", "Dairy", "Pantry", "Artisanal", "Grocery", "Electronics"]
     let icons = ["cup.and.saucer.fill", "bagel.fill", "fuelpump.fill", "drop.fill", "leaf.fill", "takeoutbag.appleline"]
-
+    
     var body: some View {
         NavigationStack {
             Form {
@@ -57,8 +55,8 @@ struct AddProduct: View {
                     }
                     .listRowBackground(Color.clear)
                 }
-
-                // --- SECTION 2: PRODUCT DETAILS ---
+                
+                //MARK: --- SECTION 2: PRODUCT DETAILS ---
                 Section("Product Details") {
                     TextField("Product Name", text: $productName)
                     
@@ -69,7 +67,7 @@ struct AddProduct: View {
                     }
                 }
                 
-                // --- SECTION 3: INVENTORY LOGIC ---
+                //MARK: --- SECTION 3: INVENTORY LOGIC ---
                 Section("Inventory Management") {
                     Picker("Category", selection: $selectedCategory) {
                         ForEach(categories, id: \.self) { Text($0) }
@@ -88,7 +86,7 @@ struct AddProduct: View {
                     }
                 }
                 
-                // --- SECTION 4: ICON SELECTION ---
+                //MARK: --- SECTION 4: ICON SELECTION ---
                 Section("Representing Icon") {
                     ScrollView(.horizontal, showsIndicators: false) {
                         HStack(spacing: 15) {
@@ -105,8 +103,8 @@ struct AddProduct: View {
                         .padding(.vertical, 5)
                     }
                 }
-
-                // --- SECTION 5: SAVE BUTTON ---
+                
+                //MARK: --- SECTION 5: SAVE BUTTON ---
                 Section {
                     Button(action: saveProduct) {
                         Text("Save to MarketMate")
@@ -121,16 +119,15 @@ struct AddProduct: View {
             .navigationTitle("Add New Product")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button("Cancel") { dismiss() }
-                }
+                //                ToolbarItem(placement: .topBarLeading) {
+                //                    Button("Cancel") { dismiss() }
+                //                }
             }
         }
         .preferredColorScheme(isDarkMode ? .dark : .light)
     }
     
     func saveProduct() {
-        // Logic to append to your array
         print("Product Saved!")
         dismiss()
     }

@@ -1,13 +1,7 @@
-//
-//  InventoryManagement.swift
-//  MarketMate
-//
-//  Created by admin on 19/1/2026.
-//
-
 import SwiftUI
 
 struct InventoryView: View {
+    @ObservedObject var authViewModel: AuthViewModel
     @AppStorage("isDarkMode") private var isDarkMode = false
     @State private var searchText = ""
     @State private var showAddProduct = false
@@ -15,12 +9,11 @@ struct InventoryView: View {
     
     let categories = ["All", "Beverage", "Bakery", "Dairy", "Pantry"]
     
-    // Sample Data (Ensure 'Product' is in your Models file or Target Membership)
     @State private var products = [
-        Product(name: "Organic Coffee", price: 15.00, stock: 5, category: "Beverage", imageName: "cup.and.saucer.fill"),
-        Product(name: "Artisan Bread", price: 4.50, stock: 25, category: "Bakery", imageName: "bagel.fill"),
-        Product(name: "Local Honey", price: 12.00, stock: 3, category: "Pantry", imageName: "drop.fill"),
-        Product(name: "Dairy Milk 1L", price: 3.20, stock: 50, category: "Dairy", imageName: "fuelpump.fill")
+        Product(id: 1, name: "Organic Coffee", price: 15.00, stock: 5, category: "Beverage", imageName: "cup.and.saucer.fill"),
+        Product(id: 2, name: "Artisan Bread", price: 4.50, stock: 25, category: "Bakery", imageName: "bagel.fill"),
+        Product(id: 3, name: "Local Honey", price: 12.00, stock: 3, category: "Pantry", imageName: "drop.fill"),
+        Product(id: 4, name: "Dairy Milk 1L", price: 3.20, stock: 50, category: "Dairy", imageName: "fuelpump.fill")
     ]
     
     var filteredProducts: [Product] {
@@ -29,15 +22,13 @@ struct InventoryView: View {
             (searchText.isEmpty || product.name.localizedCaseInsensitiveContains(searchText))
         }
     }
-
+    
     var body: some View {
         NavigationStack {
             VStack(spacing: 0) {
-                // 1. Horizontal Category Filter
                 categoryPicker
                 
                 ScrollView {
-                    // 2. Responsive Product Grid
                     LazyVGrid(columns: [GridItem(.adaptive(minimum: 160), spacing: 16)], spacing: 16) {
                         ForEach(filteredProducts) { product in
                             InventoryCard(product: product)
@@ -47,7 +38,7 @@ struct InventoryView: View {
                 }
             }
             .navigationTitle("Inventory")
-            .background(Color(.systemGroupedBackground)) // Modern 2026 Background
+            .background(Color(.systemGroupedBackground))
             .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always))
             .toolbar {
                 Button { showAddProduct.toggle() } label: {
@@ -58,7 +49,8 @@ struct InventoryView: View {
                 }
             }
             .sheet(isPresented: $showAddProduct) {
-                AddProductView()
+                // FIXED: Pass the authViewModel here
+                AddProductView(authViewModel: authViewModel)
             }
         }
         .preferredColorScheme(isDarkMode ? .dark : .light)
@@ -85,13 +77,11 @@ struct InventoryView: View {
 }
 
 // MARK: - Subviews
-
 struct InventoryCard: View {
-    let product: Product // Linked to your 'Models' file
+    let product: Product
     
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            // Visual Header
             ZStack {
                 RoundedRectangle(cornerRadius: 12)
                     .fill(.green.opacity(0.1))
@@ -102,7 +92,6 @@ struct InventoryCard: View {
             }
             .frame(height: 100)
             
-            // Text Info
             VStack(alignment: .leading, spacing: 4) {
                 Text(product.name)
                     .font(.headline)
@@ -112,7 +101,6 @@ struct InventoryCard: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 
-                // Status Indicator
                 HStack(spacing: 6) {
                     Circle()
                         .fill(product.stock < 10 ? .red : .green)
@@ -132,24 +120,17 @@ struct InventoryCard: View {
     }
 }
 
-// MARK: - Preview
-#Preview {
-    InventoryView()
-}
-
-import SwiftUI
-
 struct AddProductView: View {
+    @ObservedObject var authViewModel: AuthViewModel
     @Environment(\.dismiss) var dismiss
     
-    // Form State
     @State private var name = ""
     @State private var price = ""
     @State private var stock = ""
     @State private var category = "Beverage"
     
     let categories = ["Beverage", "Bakery", "Dairy", "Pantry"]
-
+    
     var body: some View {
         NavigationStack {
             Form {
@@ -197,8 +178,12 @@ struct AddProductView: View {
     }
     
     func saveProduct() {
-        // Logic to append to your main array goes here
         print("Saving \(name)...")
         dismiss()
     }
+}
+
+// MARK: - Preview Fixed
+#Preview {
+    InventoryView(authViewModel: AuthViewModel())
 }

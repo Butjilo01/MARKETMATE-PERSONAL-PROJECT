@@ -1,0 +1,11 @@
+//
+//  Config.xcconfig
+//  MarketMate
+//
+//  Created by admin on 3/30/26.
+//
+
+// Configuration settings file format documentation can be found at:
+// https://developer.apple.com/documentation/xcode/adding-a-build-configuration-file-to-your-project
+
+API_KEY = sb_publishable_uhWRzd8WYVHVUZKSU2pj0Q_rPf4-l2n
